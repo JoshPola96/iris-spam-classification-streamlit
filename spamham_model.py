@@ -140,17 +140,8 @@ for name, model in models.items():
 # Create DataFrame for results
 results_df = pd.DataFrame(results)
 
-# Group and find the maximum for desired metrics
-top_results = results_df.groupby('Model').agg({
-    'F1-score': 'max',
-    'Accuracy': 'max',
-    'Precision': 'max',
-    'Recall': 'max'
-}).reset_index()
-
-# Merge back to get the complete rows from the original DataFrame
-top_results = pd.merge(top_results, results_df, on=['Model', 'F1-score', 'Accuracy', 'Precision', 'Recall'])
-top_results = top_results.sort_values(by=['F1-score', 'Accuracy', 'Precision', 'Recall'], ascending=False)
+# Keep the best setting of each model
+top_results = results_df.sort_values(by=['F1-score', 'Accuracy', 'Precision', 'Recall'], ascending=False)
 top_results = top_results.drop_duplicates(subset='Model')
 
 # Display the final results dataset

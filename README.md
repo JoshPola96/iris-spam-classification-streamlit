@@ -64,8 +64,8 @@ This project demonstrates end-to-end machine learning workflows for two classifi
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/JoshPola96/iris-spam-streamlit-ml
-   cd iris-spam-streamlit-ml
+   git clone https://github.com/JoshPola96/iris-spam-classification-streamlit.git
+   cd iris-spam-classification-streamlit
    ```
 
 2. Install the required dependencies:
